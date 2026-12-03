@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141424">
+<title>Skyline Hop · Shubham Kumar Sahu</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#141424;color:#fff1db;font-family:ui-monospace,monospace}
+main{max-width:1080px;margin:auto;padding:clamp(22px,6vw,86px) clamp(16px,4vw,48px)}
+a{color:#a6f2cd;text-underline-offset:4px}
+header,.controls,.scores{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header,.controls{justify-content:space-between}
+header{margin:40px 0 16px;align-items:end}
+h1{margin:0;font-size:clamp(38px,7vw,78px);letter-spacing:-.075em;line-height:.98}
+.scores{font-variant-numeric:tabular-nums}
+.scores span{display:block;font-size:12px;color:#e8bbab}
+.scores strong{font-size:26px}
+canvas{display:block;width:100%;height:clamp(210px,27vw,310px);background:#171831;image-rendering:pixelated;border:2px solid #675878;touch-action:manipulation}
+.controls{margin-top:14px}
+button{background:#a6f2cd;color:#171831;border:0;box-shadow:3px 3px #476b66;padding:12px 18px;font:bold 16px monospace;cursor:pointer}
+button:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #ffb275;outline-offset:4px}
+p{color:#e6daca;line-height:1.55}
+#status{margin:0;font-weight:bold;color:#ffbc93}
+</style>
+<main>
+<a href="https://github.com/ershubhamkrsahu">← Shubham’s GitHub</a>
+<header><h1>Skyline Hop</h1><div class="scores"><div><span>Score</span><strong id="score">0</strong></div><div><span>Best</span><strong id="best">0</strong></div></div></header>
+<canvas width="760" height="240" aria-label="Pixel robot on a rooftop at sunset. Jump over the cacti."></canvas>
+<div class="controls"><button id="action" type="button">Start run</button><p id="status" role="status">Ready to run</p></div>
+<p>Clear a cactus to score a point. Press <kbd>Space</kbd> or <kbd>↑</kbd>, or tap the skyline to jump.</p>
+</main>
+<script src="game.js" defer></script>
+</html>

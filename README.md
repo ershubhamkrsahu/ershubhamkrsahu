@@ -1,7 +1,9 @@
-<picture>
+<a href="https://ershubhamkrsahu.github.io/ershubhamkrsahu/"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/hello.png">
   <img src="./assets/hello.gif" width="100%" alt="Hello, world. A little robot jumps over a cactus against a sunset skyline.">
-</picture>
+</picture></a>
+
+[▶ Play Skyline Hop](https://ershubhamkrsahu.github.io/ershubhamkrsahu/)
 
 # Hi, I’m Shubham Kumar Sahu 👋
 
