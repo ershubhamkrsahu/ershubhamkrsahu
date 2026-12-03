@@ -13,6 +13,7 @@ I’m well versed in four areas:
 - DevOps
 - AI engineering
 - Agentic AI
+I build tools like [graph-n4j](https://github.com/ershubhamkrsahu/graph-n4j) to index and search code across programming languages.
 
 ## A few things I’ve built
 
