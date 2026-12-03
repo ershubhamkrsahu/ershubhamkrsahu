@@ -7,10 +7,12 @@
 
 # Hi, I’m Shubham Kumar Sahu 👋
 
-- **Software developer** — I build web apps and APIs for exploring stock data and medical records.
-- **DevOps engineer** — I automate cloud infrastructure provisioning and application deployments.
-- **AI engineer** — I train small language models from scratch and build applications that use them.
-- **Agentic AI** — I understand how agents plan tasks, call tools, and use the results to decide what to do next.
+I’m well versed in four areas:
+
+- Software development
+- DevOps
+- AI engineering
+- Agentic AI
 
 ## A few things I’ve built
 
