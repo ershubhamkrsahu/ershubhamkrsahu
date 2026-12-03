@@ -5,7 +5,10 @@
 
 # Hi, I’m Shubham Kumar Sahu 👋
 
-I build software for exploring data, from stock charts to medical records. I also train small language models from scratch. I like being able to follow a result all the way back to the code that produced it.
+- **Software developer** — I build web apps and APIs for exploring stock data and medical records.
+- **DevOps engineer** — I automate cloud infrastructure provisioning and application deployments.
+- **AI engineer** — I train small language models from scratch and build applications that use them.
+- **Agentic AI** — I understand how agents plan tasks, call tools, and use the results to decide what to do next.
 
 ## A few things I’ve built
 
