@@ -1,0 +1,243 @@
+name: Generate profile visualizations
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: profile-generation
+  cancel-in-progress: false
+jobs:
+  analytics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - name: Fetch public data and render analytics
+        run: python scripts/generate_analytics.py --output output/analytics
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Validate outputs
+        run: python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: analytics
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  pacman:
+    needs: analytics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: analytics
+          path: snapshot
+      - name: Checkout audited renderer (the upstream telemetry wrapper is not executed)
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          repository: abozanona/pacman-contribution-graph
+          ref: 70945878b1118303b37b88060fc7145e1a57d7b1
+          path: upstream-pacman
+          persist-credentials: false
+      - name: Render Pac-Man using the public snapshot fetch adapter
+        run: node scripts/generate_pacman.mjs upstream-pacman/dist/pacman-contribution-graph.min.js output/contributions
+        env:
+          PROFILE_SNAPSHOT: snapshot/analytics/public-data.json
+      - run: python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pacman
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  snake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - uses: Platane/snk/svg-only@a041d6c27ba561a39f5be9c26a784812765e434b
+        with:
+          github_user_name: ershubhamkrsahu
+          outputs: |
+            output/contributions/snake-light.svg?color_snake=#4F46E5
+            output/contributions/snake-dark.svg?palette=github-dark&color_snake=#A5B4FC
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: snake
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  calendar:
+    needs: analytics
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: analytics
+          path: generated
+      - name: Checkout audited calendar source
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          repository: yoshi389111/github-profile-3d-contrib
+          ref: e235d118909be71eb7edb05482a3de4e76156df3
+          path: upstream-3d
+          persist-credentials: false
+      - name: Install locked build dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-fund
+      - name: Build calendar helpers and render real public snapshot
+        run: |
+          npm run build:calendar
+          mkdir -p generated/contributions output/contributions
+          node scripts/generate_calendar.mjs
+          cp generated/contributions/calendar-*.svg output/contributions/
+          python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: calendar
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - name: Cache public Summary Cards
+        run: python scripts/cache_summary.py --output output/summary
+      - run: python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: summary
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        theme: [light, dark]
+    env:
+      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - name: Check optional public-only credential
+        id: credential
+        shell: bash
+        run: |
+          if [ -n "$METRICS_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo '::error::METRICS_TOKEN is absent. Metrics remains pending; other generators continue.'
+            exit 1
+          fi
+      - name: Generate public activity patterns
+        if: steps.credential.outputs.available == 'true'
+        uses: lowlighter/metrics@366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          user: ershubhamkrsahu
+          filename: habits-${{ matrix.theme }}.svg
+          output_action: none
+          use_prebuilt_image: false
+          base: ''
+          plugin_habits: yes
+          plugin_habits_from: 200
+          plugin_habits_days: 14
+          plugin_habits_facts: no
+          plugin_habits_charts: yes
+          config_timezone: Asia/Kolkata
+          config_display: large
+          extras_css: |
+            svg { background: ${{ matrix.theme == 'dark' && '#0D1117' || '#F6F8FA' }}; color: ${{ matrix.theme == 'dark' && '#E6EDF3' || '#182230' }}; }
+            h1, h2, h3 { color: ${{ matrix.theme == 'dark' && '#A5B4FC' || '#4F46E5' }}; }
+      - name: Collect metrics
+        if: steps.credential.outputs.available == 'true'
+        run: |
+          mkdir -p output/metrics
+          cp /metrics_renders/habits-*.svg output/metrics/
+          python scripts/validate_profile.py --assets output
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.credential.outputs.available == 'true'
+        with:
+          name: metrics-${{ matrix.theme }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [analytics, pacman, snake, calendar, summary, metrics]
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          path: incoming
+          merge-multiple: true
+      - name: Merge only valid complete pairs and update dashboard
+        run: |
+          python scripts/merge_generated.py incoming generated
+          python scripts/render_dashboard.py
+          python scripts/validate_profile.py
+          git diff --check
+      - name: Commit changed generated assets only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add generated README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: refresh public profile visualizations [skip ci]'
+          gh auth setup-git
+          git push origin HEAD:main
+      - name: Report generation failures
+        if: always()
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PYREPORT'
+          import json, os
+          failed=[name for name,result in json.loads(os.environ['RESULTS']).items() if result['result'] != 'success']
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as report:
+              report.write('Failed/skipped generators: '+(', '.join(failed) or 'none')+'\n')
+              report.write('Missing METRICS_TOKEN is reported in the metrics job. Last valid pairs are preserved.\n')
+          if failed:
+              raise SystemExit('Some generators failed or were skipped; inspect their jobs.')
+          PYREPORT

@@ -1,0 +1,76 @@
+{
+  "Languages": {
+    "file": "languages",
+    "ids": [
+      "py",
+      "cpp",
+      "c",
+      "js",
+      "ts",
+      "rust",
+      "go",
+      "java",
+      "bash"
+    ]
+  },
+  "AI & machine learning": {
+    "file": "ai",
+    "ids": [
+      "pytorch",
+      "tensorflow",
+      "sklearn"
+    ]
+  },
+  "Frontend": {
+    "file": "frontend",
+    "ids": [
+      "react",
+      "nextjs"
+    ]
+  },
+  "Backend": {
+    "file": "backend",
+    "ids": [
+      "nodejs",
+      "express",
+      "fastapi",
+      "flask",
+      "django"
+    ]
+  },
+  "Data & storage": {
+    "file": "data",
+    "ids": [
+      "postgres",
+      "mongodb",
+      "redis"
+    ]
+  },
+  "Infrastructure \u00b7 developing": {
+    "file": "infra",
+    "ids": [
+      "docker",
+      "kubernetes",
+      "githubactions",
+      "nginx",
+      "aws"
+    ]
+  },
+  "Systems": {
+    "file": "systems",
+    "ids": [
+      "linux",
+      "arch"
+    ]
+  },
+  "Developer tools": {
+    "file": "tools",
+    "ids": [
+      "git",
+      "github",
+      "postman",
+      "vscode",
+      "neovim"
+    ]
+  }
+}
