@@ -13,12 +13,14 @@ I'm particularly interested in deep learning and want to explore its foundations
 
 ## Engineering domains
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/diagrams/domains-dark.svg"><img src="assets/diagrams/domains-light.svg" width="100%" alt="Software engineering and AI connect through system design, supported by infrastructure. Deep learning is a focus; DevOps knowledge is developing."></picture>
+
 | Domain | Questions I enjoy exploring |
 | --- | --- |
 | Software engineering | How do clear APIs, testing, frontend and backend architecture make software easier to change? |
 | Artificial intelligence | How do neural architectures, LLMs, retrieval and agentic systems turn data into useful behavior? |
 | System design | How do databases, caching, networking and distributed systems balance scale and reliability? |
-| Infrastructure · developing | How do Linux, containers, cloud deployment and CI/CD keep those systems running? |
+| Infrastructure · developing<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/infra-dark.svg"><img src="assets/icons/infra-light.svg" height="28" alt="docker,kubernetes,githubactions,nginx,aws"></picture> | How do Linux, containers, cloud deployment and CI/CD keep those systems running? |
 
 ## Technical expertise
 
@@ -26,25 +28,70 @@ Tools and concepts I work with or study; this is not a proficiency ranking.
 
 | Area | Technologies and foundations |
 | --- | --- |
-| Languages | Python, C++, C, JavaScript, TypeScript, Rust, Go, Java, Bash, SQL |
-| AI & machine learning | PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, NumPy, Pandas, Scikit-learn |
+| Languages<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/languages-dark.svg"><img src="assets/icons/languages-light.svg" height="28" alt="py,cpp,c,js,ts,rust,go,java,bash"></picture> | Python, C++, C, JavaScript, TypeScript, Rust, Go, Java, Bash, SQL |
+| AI & machine learning<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ai-dark.svg"><img src="assets/icons/ai-light.svg" height="28" alt="pytorch,tensorflow,sklearn"></picture> | PyTorch, TensorFlow, Hugging Face, LangChain, LangGraph, NumPy, Pandas, Scikit-learn |
 | Exploring more deeply | Deep learning, neural architectures, generative AI, agentic AI, RAG |
-| Frontend | React, Next.js |
-| Backend | Node.js, Express.js, FastAPI, Flask, Django, REST APIs, WebSockets |
-| Data & storage | PostgreSQL, MongoDB, Redis, Neo4j, MinIO |
-| Infrastructure · developing | Docker, Kubernetes, GitHub Actions, NGINX, AWS, Oracle Cloud, CI/CD |
-| Systems | Linux, Arch Linux, WebKitGTK, operating systems, computer networks |
+| Frontend<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/frontend-dark.svg"><img src="assets/icons/frontend-light.svg" height="28" alt="react,nextjs"></picture> | React, Next.js |
+| Backend<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/backend-dark.svg"><img src="assets/icons/backend-light.svg" height="28" alt="nodejs,express,fastapi,flask,django"></picture> | Node.js, Express.js, FastAPI, Flask, Django, REST APIs, WebSockets |
+| Data & storage<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/data-dark.svg"><img src="assets/icons/data-light.svg" height="28" alt="postgres,mongodb,redis"></picture> | PostgreSQL, MongoDB, Redis, Neo4j, MinIO |
+| Infrastructure · developing<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/infra-dark.svg"><img src="assets/icons/infra-light.svg" height="28" alt="docker,kubernetes,githubactions,nginx,aws"></picture> | Docker, Kubernetes, GitHub Actions, NGINX, AWS, Oracle Cloud, CI/CD |
+| Systems<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/systems-dark.svg"><img src="assets/icons/systems-light.svg" height="28" alt="linux,arch"></picture> | Linux, Arch Linux, WebKitGTK, operating systems, computer networks |
 | Fundamentals | System design, distributed systems, DSA, software architecture, API design, microservices, cybersecurity, testing |
-| Developer tools | Git, GitHub, Postman, UV, VS Code, Neovim |
+| Developer tools<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/tools-dark.svg"><img src="assets/icons/tools-light.svg" height="28" alt="git,github,postman,vscode,neovim"></picture> | Git, GitHub, Postman, UV, VS Code, Neovim |
 
 ## Selected repositories
 
-| | |
-| --- | --- |
-| **[Graph N4J](https://github.com/ershubhamkrsahu/graph-n4j)** · Developer tooling<br>Index Python, C and C++ into a searchable code graph, with cross-file relationships.<br>Python · Tree-sitter · Neo4j | **[DumbGPT](https://github.com/ershubhamkrsahu/DumGPT2_124M)** · Language models<br>A from-scratch GPT-2-style implementation with training notebooks and a Gradio playground.<br>Python · PyTorch · Gradio |
-| **[RouteMyModel](https://github.com/ershubhamkrsahu/RouteMyModel)** · Model infrastructure<br>Workspace-scoped model registry and inference gateway with provider routing and quarantined artifact validation.<br>FastAPI · PostgreSQL · Redis · MinIO | **[Lumen Browser](https://github.com/ershubhamkrsahu/lumen-browser)** · Browser engineering<br>A Linux browser prototype with a typed shell bridge and local profile storage. Restricted preview; not production-ready.<br>Rust · GTK · WebKitGTK · React |
+<p><a href="https://github.com/ershubhamkrsahu/graph-n4j"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/graph-n4j-dark.svg"><img src="assets/projects/graph-n4j-light.svg" width="400" alt="Graph N4J — Parse source. Resolve relationships.. Explore a searchable code graph. Python · Tree-sitter · Neo4j"></picture></a><a href="https://github.com/ershubhamkrsahu/DumGPT2_124M"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dumgpt-dark.svg"><img src="assets/projects/dumgpt-light.svg" width="400" alt="DumbGPT — GPT-2-style causal transformer.. From-scratch training and inference. Python · PyTorch · Gradio"></picture></a></p>
+
+<p><a href="https://github.com/ershubhamkrsahu/RouteMyModel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/routemymodel-dark.svg"><img src="assets/projects/routemymodel-light.svg" width="400" alt="RouteMyModel — Workspace-scoped inference routing.. Quarantined artifact validation. FastAPI · PostgreSQL · Redis · MinIO"></picture></a><a href="https://github.com/ershubhamkrsahu/lumen-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/lumen-dark.svg"><img src="assets/projects/lumen-light.svg" width="400" alt="Lumen Browser — Linux browser with a typed shell bridge.. Restricted prototype; not production-ready. Rust · GTK · WebKitGTK · React"></picture></a></p>
+
+<!-- dashboard:start -->
+## GitHub engineering activity
+
+Public repository aggregates and the contribution calendar visible on GitHub. The calendar may include anonymized private contributions already made public in account settings. Activity counts describe participation, not engineering ability.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/overview-dark.svg"><img src="generated/analytics/overview-light.svg" width="100%" alt="GitHub activity overview"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/activity-dark.svg"><img src="generated/analytics/activity-light.svg" width="100%" alt="Daily contributions over the last 90 days"></picture>
+
+*Isometric contribution calendar: awaiting the first successful automated generation. [Generation details](docs/profile/automation.md).*
+
+<details>
+<summary>Language composition, contribution rhythm and advanced analytics</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/languages-dark.svg"><img src="generated/analytics/languages-light.svg" width="100%" alt="Language composition by public repository bytes"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/streak-dark.svg"><img src="generated/analytics/streak-light.svg" width="100%" alt="Current and longest contribution streak within the displayed calendar window"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/summary/repos-per-language-dark.svg"><img src="generated/summary/repos-per-language-light.svg" width="100%" alt="Summary Cards: public repositories by primary language"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/summary/productive-time-dark.svg"><img src="generated/summary/productive-time-light.svg" width="100%" alt="Summary Cards: sampled commit hours in Asia/Kolkata"></picture>
+
+Language composition and repository counts are not proficiency scores. Commit-hour distributions reflect the upstream sample, not a complete working-hours record.
+
+*Lowlighter Metrics: recent public activity patterns: awaiting the first successful automated generation. [Generation details](docs/profile/automation.md).*
+
+</details>
+
+## Contribution visualizations
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/contributions/pacman-dark.svg"><img src="generated/contributions/pacman-light.svg" width="100%" alt="Pac-Man traversing my real GitHub contribution calendar"></picture>
+
+<details>
+<summary>Contribution snake</summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/contributions/snake-dark.svg"><img src="generated/contributions/snake-light.svg" width="100%" alt="Snake animation generated from my GitHub contribution calendar"></picture>
+
+</details>
+
+[View the accessible GitHub contribution history](https://github.com/ershubhamkrsahu?tab=overview). Animations are supplementary; the activity chart above provides a static view.
+<!-- dashboard:end -->
 
 ## Open-source contributions
+
+<!-- engagement:start -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/engagement-dark.svg"><img src="generated/analytics/engagement-light.svg" width="100%" alt="Public pull requests, issues and reviewed pull requests"></picture>
+<!-- engagement:end -->
 
 I'm open to collaborating on software, developer tooling and AI research. I value clear interfaces, reproducible experiments, useful documentation and thoughtful code review.
 

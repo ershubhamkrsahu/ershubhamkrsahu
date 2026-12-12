@@ -22,3 +22,18 @@ Original domain diagram and four illustrated cards; Skill Icons; 3D, Pac-Man, sn
 
 Resume candidate discovered: https://resume-shubham.vercel.app — excluded until validated.
 GitHub tools expose no profile metadata or pinned-repository mutation. Manual target settings: display name Shubham Kumar Sahu; bio Software Engineer | AI Engineer | B.Tech @ IIIT Allahabad | Deep Learning, Systems & Open Source; location Ranchi, Jharkhand, India; website https://shubhamkumarsahu.vercel.app/. Pin only graph-n4j, DumGPT2_124M, RouteMyModel and lumen-browser through Customize your pins.
+
+## Continuation checklist
+Checkpoint verified: 1930bb0, clean tree, feat/github-profile-revamp.
+- [x] Preserve introduction, achievements, headers, game implementation and history.
+- [x] Inspect model training source, graph indexer, routing/validation worker and browser bridge.
+- [x] Eight illustrated project SVGs; connected light/dark domain diagrams.
+- [x] Categorized locally cached Skill Icons; unsupported tools retained as text.
+- [x] Real-data custom activity, streak, language and engagement charts.
+- [x] Real-data Pac-Man and snake generated locally; public summary cards cached.
+- [ ] Configure 3D calendar, Metrics and coordinated daily workflows.
+- [ ] Test SVG security, analytics edge cases, workflow syntax and publication preservation.
+- [ ] Validate external URLs and local rendering in both themes and viewport sizes.
+- [ ] Finish maintenance documentation and local commits.
+
+Pac-Man wrapper telemetry was discovered during source audit. Integration uses the upstream renderer with a network-denying adapter fed by a real public-calendar snapshot. No telemetry wrapper is run. The anonymous calendar includes publicly visible anonymized private contributions; no private repository metadata is collected. Authenticated and anonymous daily date bins can differ; anonymous calendar dates are authoritative for custom analytics and animations.
