@@ -20,7 +20,7 @@ I'm particularly interested in deep learning and want to explore its foundations
 | Software engineering | How do clear APIs, testing, frontend and backend architecture make software easier to change? |
 | Artificial intelligence | How do neural architectures, LLMs, retrieval and agentic systems turn data into useful behavior? |
 | System design | How do databases, caching, networking and distributed systems balance scale and reliability? |
-| Infrastructure · developing<br><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/infra-dark.svg"><img src="assets/icons/infra-light.svg" height="28" alt="docker,kubernetes,githubactions,nginx,aws"></picture> | How do Linux, containers, cloud deployment and CI/CD keep those systems running? |
+| Infrastructure · developing | How do Linux, containers, cloud deployment and CI/CD keep those systems running? |
 
 ## Technical expertise
 
@@ -41,9 +41,9 @@ Tools and concepts I work with or study; this is not a proficiency ranking.
 
 ## Selected repositories
 
-<p><a href="https://github.com/ershubhamkrsahu/graph-n4j"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/graph-n4j-dark.svg"><img src="assets/projects/graph-n4j-light.svg" width="400" alt="Graph N4J — Parse source. Resolve relationships.. Explore a searchable code graph. Python · Tree-sitter · Neo4j"></picture></a><a href="https://github.com/ershubhamkrsahu/DumGPT2_124M"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dumgpt-dark.svg"><img src="assets/projects/dumgpt-light.svg" width="400" alt="DumbGPT — GPT-2-style causal transformer.. From-scratch training and inference. Python · PyTorch · Gradio"></picture></a></p>
+<p><a href="https://github.com/ershubhamkrsahu/graph-n4j"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/graph-n4j-dark.svg"><img src="assets/projects/graph-n4j-light.svg" width="400" alt="Graph N4J — Parse source. Resolve relationships. Explore a searchable code graph. Python · Tree-sitter · Neo4j"></picture></a> <a href="https://github.com/ershubhamkrsahu/DumGPT2_124M"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dumgpt-dark.svg"><img src="assets/projects/dumgpt-light.svg" width="400" alt="DumbGPT — GPT-2-style causal transformer. From-scratch training and inference. Python · PyTorch · Gradio"></picture></a></p>
 
-<p><a href="https://github.com/ershubhamkrsahu/RouteMyModel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/routemymodel-dark.svg"><img src="assets/projects/routemymodel-light.svg" width="400" alt="RouteMyModel — Workspace-scoped inference routing.. Quarantined artifact validation. FastAPI · PostgreSQL · Redis · MinIO"></picture></a><a href="https://github.com/ershubhamkrsahu/lumen-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/lumen-dark.svg"><img src="assets/projects/lumen-light.svg" width="400" alt="Lumen Browser — Linux browser with a typed shell bridge.. Restricted prototype; not production-ready. Rust · GTK · WebKitGTK · React"></picture></a></p>
+<p><a href="https://github.com/ershubhamkrsahu/RouteMyModel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/routemymodel-dark.svg"><img src="assets/projects/routemymodel-light.svg" width="400" alt="RouteMyModel — Workspace-scoped inference routing. Quarantined artifact validation. FastAPI · PostgreSQL · Redis · MinIO"></picture></a> <a href="https://github.com/ershubhamkrsahu/lumen-browser"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/lumen-dark.svg"><img src="assets/projects/lumen-light.svg" width="400" alt="Lumen Browser — Linux browser with a typed shell bridge. Restricted prototype; not production-ready. Rust · GTK · WebKitGTK · React"></picture></a></p>
 
 <!-- dashboard:start -->
 ## GitHub engineering activity
@@ -54,7 +54,7 @@ Public repository aggregates and the contribution calendar visible on GitHub. Th
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="generated/analytics/activity-dark.svg"><img src="generated/analytics/activity-light.svg" width="100%" alt="Daily contributions over the last 90 days"></picture>
 
-*Isometric contribution calendar: awaiting the first successful automated generation. [Generation details](docs/profile/automation.md).*
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/contributions/calendar-dark.svg"><img src="generated/contributions/calendar-light.svg" width="100%" alt="Isometric contribution calendar"></picture>
 
 <details>
 <summary>Language composition, contribution rhythm and advanced analytics</summary>
@@ -107,7 +107,7 @@ I'm open to collaborating on software, developer tooling and AI research. I valu
 
 ## Connect with me
 
-[Portfolio](https://shubhamkumarsahu.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/shubham-sahu-iiita/) · [LeetCode](https://leetcode.com/u/cGFpGoJZcU/) · [Hugging Face](https://huggingface.co/shubhamisok) · [Email](mailto:er.shubhamkrsahu@gmail.com)
+[Portfolio](https://shubhamkumarsahu.vercel.app/) · [Resume](https://resume-shubham.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/shubham-sahu-iiita/) · [LeetCode](https://leetcode.com/u/cGFpGoJZcU/) · [Hugging Face](https://huggingface.co/shubhamisok) · [Email](mailto:er.shubhamkrsahu@gmail.com)
 
 Open to open-source collaboration, internships, full-time opportunities, remote work, research and freelance development. B.Tech expected in 2028.
 
