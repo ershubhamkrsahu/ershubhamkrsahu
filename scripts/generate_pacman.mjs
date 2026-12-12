@@ -16,6 +16,6 @@ for (const theme of ['light', 'dark']) {
   });
   await renderer.start();
   if (!svg?.includes('<svg') || svg.length > 3000000) throw new Error('Invalid Pac-Man SVG');
-  fs.writeFileSync(`${output}/pacman-${theme}.svg`, svg);
+  fs.writeFileSync(`${output}/pacman-${theme}.svg`, svg.replace(/[ \t]+$/gm, ''));
 }
 console.log('Generated Pac-Man from the real public calendar; no telemetry or network requests.');

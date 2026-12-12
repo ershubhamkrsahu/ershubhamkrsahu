@@ -35,7 +35,7 @@ Most jobs use the built-in `GITHUB_TOKEN`; no custom secret is needed. Anonymous
 
 Optional **`METRICS_TOKEN`**: create a **classic PAT with no scopes**, expiry set, solely for public Metrics requests; save under repository Settings → Secrets and variables → Actions. Do not reuse a broad `repo` token. The inspected Metrics source explicitly rejects fine-grained PATs, so a fine-grained token is not recommended for this pinned version. Its habits plugin documents scopeless public access. The token does not publish; `output_action: none` leaves files for the separate publisher. No token is created or changed by this implementation. An absent token fails the Metrics job explicitly and preserves the README text fallback; independent generators and publication can still proceed.
 
-Metrics builds from the pinned source (`use_prebuilt_image: false`) rather than pulling a mutable prebuilt tag. This is the slowest optional job and remains untested remotely. Its Docker build has upstream dependencies; only a scopeless credential should be supplied. Generated SVGs must pass the same security gate before display.
+Metrics builds from the pinned source (`use_prebuilt_image: false`) rather than pulling a mutable prebuilt tag. The first production run failed during Nokogiri installation because the upstream image omitted `xzcat`. The workflow now checks out the same pinned source, adds `xz-utils` to its Dockerfile with an assertion against upstream drift, and invokes that local action. The corrected Docker build still needs remote verification. Its Docker build has upstream dependencies; only a scopeless credential should be supplied. Generated SVGs must pass the same security gate before display.
 
 ## First run and publishing
 
@@ -76,3 +76,5 @@ Summary Cards contributes primary-language repository distribution and sampled c
 Metrics plugin review: base contribution/repository overview, languages, activity, habits and isocalendar overlap this dashboard. Only habits charts are enabled; facts and base sections are disabled. The dedicated 3D calendar handles isometric visualization. Custom public search totals handle PRs/issues/reviewed PRs without repository-name disclosure. The optional plugin remains configured, not operational.
 
 Final verification limitations and upstream documentation links are recorded in [verification.md](verification.md).
+
+Pac-Man SVG output has trailing spaces and tabs removed before upload so upstream formatting cannot block publication at `git diff --check`. Animation elements are retained.
