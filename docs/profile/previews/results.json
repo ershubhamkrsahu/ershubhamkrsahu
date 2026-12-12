@@ -1,0 +1,218 @@
+[
+  {
+    "width": 1280,
+    "colorScheme": "light",
+    "overflow": false,
+    "images": [],
+    "pictures": [
+      "http://127.0.0.1:8765/assets/branding/hero-light.svg",
+      "http://127.0.0.1:8765/assets/diagrams/domains-light.svg",
+      "http://127.0.0.1:8765/assets/icons/languages-light.svg",
+      "http://127.0.0.1:8765/assets/icons/ai-light.svg",
+      "http://127.0.0.1:8765/assets/icons/frontend-light.svg",
+      "http://127.0.0.1:8765/assets/icons/backend-light.svg",
+      "http://127.0.0.1:8765/assets/icons/data-light.svg",
+      "http://127.0.0.1:8765/assets/icons/infra-light.svg",
+      "http://127.0.0.1:8765/assets/icons/systems-light.svg",
+      "http://127.0.0.1:8765/assets/icons/tools-light.svg",
+      "http://127.0.0.1:8765/assets/projects/graph-n4j-light.svg",
+      "http://127.0.0.1:8765/assets/projects/dumgpt-light.svg",
+      "http://127.0.0.1:8765/assets/projects/routemymodel-light.svg",
+      "http://127.0.0.1:8765/assets/projects/lumen-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/overview-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/activity-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/calendar-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/languages-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/streak-light.svg",
+      "http://127.0.0.1:8765/generated/summary/repos-per-language-light.svg",
+      "http://127.0.0.1:8765/generated/summary/productive-time-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/pacman-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/snake-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/engagement-light.svg"
+    ],
+    "cards": [
+      {
+        "x": 215,
+        "y": 2629.9375,
+        "width": 400
+      },
+      {
+        "x": 619.453125,
+        "y": 2629.9375,
+        "width": 400
+      },
+      {
+        "x": 215,
+        "y": 2963.328125,
+        "width": 400
+      },
+      {
+        "x": 619.453125,
+        "y": 2963.328125,
+        "width": 400
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "colorScheme": "dark",
+    "overflow": false,
+    "images": [],
+    "pictures": [
+      "http://127.0.0.1:8765/assets/branding/hero-dark.svg",
+      "http://127.0.0.1:8765/assets/diagrams/domains-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/languages-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/ai-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/frontend-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/backend-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/data-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/infra-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/systems-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/tools-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/graph-n4j-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/dumgpt-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/routemymodel-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/lumen-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/overview-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/activity-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/calendar-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/languages-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/streak-dark.svg",
+      "http://127.0.0.1:8765/generated/summary/repos-per-language-dark.svg",
+      "http://127.0.0.1:8765/generated/summary/productive-time-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/pacman-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/snake-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/engagement-dark.svg"
+    ],
+    "cards": [
+      {
+        "x": 215,
+        "y": 2629.9375,
+        "width": 400
+      },
+      {
+        "x": 619.453125,
+        "y": 2629.9375,
+        "width": 400
+      },
+      {
+        "x": 215,
+        "y": 2963.328125,
+        "width": 400
+      },
+      {
+        "x": 619.453125,
+        "y": 2963.328125,
+        "width": 400
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "colorScheme": "light",
+    "overflow": false,
+    "images": [],
+    "pictures": [
+      "http://127.0.0.1:8765/assets/branding/hero-light.svg",
+      "http://127.0.0.1:8765/assets/diagrams/domains-light.svg",
+      "http://127.0.0.1:8765/assets/icons/languages-light.svg",
+      "http://127.0.0.1:8765/assets/icons/ai-light.svg",
+      "http://127.0.0.1:8765/assets/icons/frontend-light.svg",
+      "http://127.0.0.1:8765/assets/icons/backend-light.svg",
+      "http://127.0.0.1:8765/assets/icons/data-light.svg",
+      "http://127.0.0.1:8765/assets/icons/infra-light.svg",
+      "http://127.0.0.1:8765/assets/icons/systems-light.svg",
+      "http://127.0.0.1:8765/assets/icons/tools-light.svg",
+      "http://127.0.0.1:8765/assets/projects/graph-n4j-light.svg",
+      "http://127.0.0.1:8765/assets/projects/dumgpt-light.svg",
+      "http://127.0.0.1:8765/assets/projects/routemymodel-light.svg",
+      "http://127.0.0.1:8765/assets/projects/lumen-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/overview-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/activity-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/calendar-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/languages-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/streak-light.svg",
+      "http://127.0.0.1:8765/generated/summary/repos-per-language-light.svg",
+      "http://127.0.0.1:8765/generated/summary/productive-time-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/pacman-light.svg",
+      "http://127.0.0.1:8765/generated/contributions/snake-light.svg",
+      "http://127.0.0.1:8765/generated/analytics/engagement-light.svg"
+    ],
+    "cards": [
+      {
+        "x": 16,
+        "y": 2966.984375,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3251.046875,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3551.109375,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3835.171875,
+        "width": 358
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "colorScheme": "dark",
+    "overflow": false,
+    "images": [],
+    "pictures": [
+      "http://127.0.0.1:8765/assets/branding/hero-dark.svg",
+      "http://127.0.0.1:8765/assets/diagrams/domains-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/languages-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/ai-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/frontend-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/backend-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/data-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/infra-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/systems-dark.svg",
+      "http://127.0.0.1:8765/assets/icons/tools-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/graph-n4j-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/dumgpt-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/routemymodel-dark.svg",
+      "http://127.0.0.1:8765/assets/projects/lumen-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/overview-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/activity-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/calendar-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/languages-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/streak-dark.svg",
+      "http://127.0.0.1:8765/generated/summary/repos-per-language-dark.svg",
+      "http://127.0.0.1:8765/generated/summary/productive-time-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/pacman-dark.svg",
+      "http://127.0.0.1:8765/generated/contributions/snake-dark.svg",
+      "http://127.0.0.1:8765/generated/analytics/engagement-dark.svg"
+    ],
+    "cards": [
+      {
+        "x": 16,
+        "y": 2966.984375,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3251.046875,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3551.109375,
+        "width": 358
+      },
+      {
+        "x": 16,
+        "y": 3835.171875,
+        "width": 358
+      }
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-# Profile revamp — work in progress
+# Profile revamp — local implementation and verification
 
 ## Plan
 1. Audit repository and verify portfolio evidence.
@@ -17,23 +17,35 @@ Lumen public identity confirmed using GitHub repository metadata and local origi
 ## Architecture
 Plain Markdown and repository-hosted SVG; no new runtime dependencies. Paired hero palettes use system sans-serif. All original game files remain served from docs/. Do not change the Pages source to this documentation subdirectory.
 
-## Remaining work
-Original domain diagram and four illustrated cards; Skill Icons; 3D, Pac-Man, snake, Metrics, summary cards, activity and streak generation; workflow source/permission review and SHA pins; URL checks; full project source audit; SVG safety tests; mobile and GitHub rendering; metadata audit. No generated statistics have been fabricated or published. No workflow has been executed.
+## Outstanding external verification
 
-Resume candidate discovered: https://resume-shubham.vercel.app — excluded until validated.
-GitHub tools expose no profile metadata or pinned-repository mutation. Manual target settings: display name Shubham Kumar Sahu; bio Software Engineer | AI Engineer | B.Tech @ IIIT Allahabad | Deep Learning, Systems & Open Source; location Ranchi, Jharkhand, India; website https://shubhamkumarsahu.vercel.app/. Pin only graph-n4j, DumGPT2_124M, RouteMyModel and lumen-browser through Customize your pins.
+Local implementation is committed; production activation remains pending. See [verification](verification.md) for actual check results and [automation](automation.md) for first-run steps.
+
+- Configure the scopeless `METRICS_TOKEN` to generate Metrics. No Metrics SVG currently exists.
+- Push/merge requires the owner's authorization. No remote changes have been made.
+- After publication, run both workflows and inspect GitHub's production renderer in both themes.
+- Rerun actionlint, a live dependency audit, pinned-reference resolution and blocked URL checks from a network-enabled environment. LinkedIn/LeetCode reject automated requests; inspect them interactively.
+- Fresh Chromium layout validation is blocked by sandbox process restrictions. Existing desktop/mobile evidence is retained; revised artwork has new librsvg previews.
+
+Resume was included by the prior continuation after a recorded HTTP 200; the fresh request is blocked. Identity and certificate evidence remain unchanged. Metadata and profile pins must only be changed by the owner or after explicit authorization.
 
 ## Continuation checklist
-Checkpoint verified: 1930bb0, clean tree, feat/github-profile-revamp.
+Initial checkpoint: 1930bb0. Resume audit found HEAD 0d6efe2 on feat/github-profile-revamp with extensive uncommitted continuation work. All existing changes were preserved.
 - [x] Preserve introduction, achievements, headers, game implementation and history.
 - [x] Inspect model training source, graph indexer, routing/validation worker and browser bridge.
 - [x] Eight illustrated project SVGs; connected light/dark domain diagrams.
 - [x] Categorized locally cached Skill Icons; unsupported tools retained as text.
 - [x] Real-data custom activity, streak, language and engagement charts.
 - [x] Real-data Pac-Man and snake generated locally; public summary cards cached.
-- [ ] Configure 3D calendar, Metrics and coordinated daily workflows.
-- [ ] Test SVG security, analytics edge cases, workflow syntax and publication preservation.
-- [ ] Validate external URLs and local rendering in both themes and viewport sizes.
-- [ ] Finish maintenance documentation and local commits.
+- [x] Configure 3D calendar, Metrics and coordinated daily workflows; Metrics awaits its credential and first remote run.
+- [x] Test SVG security, analytics edge cases, YAML/shell syntax and publication preservation. Full actionlint remains externally blocked.
+- [x] Audit recorded URL and desktop/mobile results; rasterize all SVGs and inspect revised artwork. Fresh blocked checks are listed above.
+- [x] Finish maintenance documentation and meaningful local commits.
 
 Pac-Man wrapper telemetry was discovered during source audit. Integration uses the upstream renderer with a network-denying adapter fed by a real public-calendar snapshot. No telemetry wrapper is run. The anonymous calendar includes publicly visible anonymized private contributions; no private repository metadata is collected. Authenticated and anonymous daily date bins can differ; anonymous calendar dates are authoritative for custom analytics and animations.
+
+## Final local inventory
+
+48 SVGs: 2 preserved heroes, 8 original project cards, 2 domain diagrams, 16 Skill Icons strips, 10 custom analytics, 6 contribution visualizations and 4 Summary Cards. Every image referenced by the README exists. Metrics uses a text fallback until a complete theme pair exists.
+
+Exactly four projects and all baseline introduction/achievement content are preserved. The game files remain unchanged. No remote workflow success is claimed.
