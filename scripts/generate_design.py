@@ -48,7 +48,7 @@ def generate():
             body+=text(26,274,desc[0],16)+text(26,298,desc[1],16)+path('M26 318H434','border')+text(26,345,stack,13,'muted')
             (ROOT/f'assets/projects/{slug}-{theme}.svg').write_text(svg(460,365,name+' — '+' '.join(desc),body))
         body=text(32,38,'CONNECTED BY DESIGN',13,'accent',letter_spacing='2')
-        body+=path('M355 110H445 M35 110H18V252H240 M765 110H782V252H560 M400 276V340','blue')
+        body+=path('M355 110H445 M35 110H18V252H240 M765 110H782V252H560 M400 276V284 M400 314V340','blue')
         for x,y,w,label in [(35,86,320,'Software Engineering'),(445,86,320,'Artificial Intelligence'),(240,228,320,'System Design'),(240,340,320,'DevOps & Infrastructure')]: body+=box(x,y,w,48,label)
         for x,y,label in [(195,163,'Interfaces · APIs · testing · tooling'),(605,163,'Deep learning · LLMs · RAG · agents'),(400,304,'Scale · data · networks · reliability'),(400,416,'Foundational & developing knowledge')]: body+=text(x,y,label,15,'muted',text_anchor='middle')
         body+=text(605,190,'Deep learning: a focus for further study',14,'accent',text_anchor='middle')

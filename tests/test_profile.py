@@ -48,6 +48,19 @@ class ProfileTests(unittest.TestCase):
             self.assertFalse((dest/'unrelated.txt').exists())
             self.assertEqual(merge(source,dest),2)
             self.assertEqual((dest/'contributions/pacman-dark.svg').read_bytes(),(source/'contributions/pacman-dark.svg').read_bytes())
+    def test_summary_failure_preserves_complete_cache(self):
+        import runpy
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            names=[f'{card}-{theme}.svg' for theme in ['light','dark'] for card in ['repos-per-language','productive-time']]
+            for name in names: (root/name).write_text('previous')
+            svg=(ROOT/'assets/branding/hero-light.svg').read_bytes()
+            responses=[SimpleNamespace(returncode=n,stdout=svg) for n in [0,1,0,0]]
+            with patch.object(sys,'argv',['cache_summary.py','--output',temp]), patch('subprocess.run',side_effect=responses):
+                with self.assertRaises(SystemExit): runpy.run_path(str(ROOT/'scripts/cache_summary.py'),run_name='__main__')
+            self.assertTrue(all((root/name).read_text()=='previous' for name in names))
     def test_snapshot_is_complete_and_aggregate_only(self):
         import json
         from datetime import date, timedelta
