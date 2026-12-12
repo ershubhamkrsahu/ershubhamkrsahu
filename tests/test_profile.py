@@ -5,11 +5,47 @@ import tempfile
 import unittest
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from generate_analytics import streaks,PublicCalendar
-from validate_profile import validate_svg
+from validate_profile import validate_svg,validate_action_refs
 from merge_generated import merge
 from render_dashboard import picture
 
 class ProfileTests(unittest.TestCase):
+    def test_pacman_removes_trailing_whitespace_and_preserves_animation(self):
+        import json
+        import subprocess
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)
+            svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">\n<animate attributeName="visibility" \t\n values="visible;hidden" dur="1s"/>\n</svg> \t\n'
+            renderer=root/'renderer.mjs'
+            renderer.write_text('export class ArcadeRenderer { constructor(options) { this.options = options; } async start() { this.options.svgCallback('+json.dumps(svg)+'); } }')
+            subprocess.run(['node',str(ROOT/'scripts/generate_pacman.mjs'),str(renderer),str(root/'out')],cwd=ROOT,check=True,capture_output=True)
+            for theme in ['light','dark']:
+                result=root/f'out/pacman-{theme}.svg'
+                self.assertEqual(result.read_text(), '\n'.join(line.rstrip(' \t') for line in svg.split('\n')))
+                self.assertEqual(validate_svg(result)[0].attrib['dur'],'1s')
+    def test_local_metrics_requires_pinned_checkout(self):
+        workflow=(ROOT/'.github/workflows/generate-visualizations.yml').read_text()
+        validate_action_refs(workflow)
+        for bad in [workflow.replace('ref: 366f8b9dfe3a59656c67d5dcad9950f59c9bc96d','ref: master'),
+                    workflow.replace('repository: lowlighter/metrics','repository: other/metrics'),
+                    workflow.replace('uses: ./upstream-metrics','uses: ./unreviewed')]:
+            with self.assertRaises(AssertionError): validate_action_refs(bad)
+    def test_metrics_dependency_patch_fails_on_upstream_drift(self):
+        import subprocess
+        import textwrap
+        workflow=(ROOT/'.github/workflows/generate-visualizations.yml').read_text()
+        patch=textwrap.dedent(workflow.split("python - <<'PYMETRICS'\n")[1].split('          PYMETRICS')[0])
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);(root/'upstream-metrics').mkdir()
+            dockerfile=root/'upstream-metrics/Dockerfile'
+            original='RUN apt-get install -y ruby-full git g++ cmake pkg-config libssl-dev && gem install licensed\n'
+            dockerfile.write_text(original)
+            subprocess.run([sys.executable,'-c',patch],cwd=root,check=True)
+            self.assertEqual(dockerfile.read_text(),original.replace('libssl-dev','libssl-dev xz-utils'))
+            dockerfile.write_text('RUN changed-upstream\n')
+            result=subprocess.run([sys.executable,'-c',patch],cwd=root,capture_output=True)
+            self.assertNotEqual(result.returncode,0)
+            self.assertEqual(dockerfile.read_text(),'RUN changed-upstream\n')
     def test_streaks(self):
         def days(counts):return [{'contributionCount':n} for n in counts]
         self.assertEqual(streaks(days([])),(0,0))

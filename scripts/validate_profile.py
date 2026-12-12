@@ -35,6 +35,17 @@ def validate_svg(path):
     assert not re.search(rb'(gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[A-Z0-9]{16})',data),path
     return root
 
+def validate_action_refs(source):
+    for action in re.findall(r'uses:\s*([^\s]+)', source):
+        if action == './upstream-metrics':
+            # Local Metrics must come from a SHA-pinned checkout, never a moving branch.
+            assert re.search(
+                r'uses: actions/checkout@[a-f0-9]{40}\s+with:\s+'
+                r'repository: lowlighter/metrics\s+ref: [a-f0-9]{40}\s+'
+                r'path: upstream-metrics\s+persist-credentials: false', source), action
+        else:
+            assert re.search(r'@[a-f0-9]{40}$', action), action
+
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--assets',type=Path);args=parser.parse_args()
     if args.assets:
@@ -69,7 +80,7 @@ def main():
         assert (ROOT/target).is_file(),f'Missing image: {target}'
     for workflow in (ROOT/'.github/workflows').glob('*.yml'):
         s=workflow.read_text()
-        for action in re.findall(r'uses:\s*([^\s]+)',s): assert re.search(r'@[a-f0-9]{40}$',action),action
+        validate_action_refs(s)
         assert 'permissions:' in s and 'timeout-minutes:' in s and 'concurrency:' in s,workflow
     print(f'PASS: {len(files)} SVGs, identity, exactly four projects, local image links, alt text and workflow SHA pins.')
 if __name__=='__main__': main()

@@ -159,9 +159,26 @@ jobs:
             echo '::error::METRICS_TOKEN is absent. Metrics remains pending; other generators continue.'
             exit 1
           fi
+      - name: Check out pinned Metrics source
+        uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          repository: lowlighter/metrics
+          ref: 366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
+          path: upstream-metrics
+          persist-credentials: false
+      - name: Supply missing Nokogiri archive extractor
+        run: |
+          python - <<'PYMETRICS'
+          from pathlib import Path
+          dockerfile = Path('upstream-metrics/Dockerfile')
+          source = dockerfile.read_text()
+          packages = 'apt-get install -y ruby-full git g++ cmake pkg-config libssl-dev'
+          assert source.count(packages) == 1, 'Metrics Dockerfile changed; review dependency patch'
+          dockerfile.write_text(source.replace(packages, packages + ' xz-utils'))
+          PYMETRICS
       - name: Generate public activity patterns
         if: steps.credential.outputs.available == 'true'
-        uses: lowlighter/metrics@366f8b9dfe3a59656c67d5dcad9950f59c9bc96d
+        uses: ./upstream-metrics
         with:
           token: ${{ secrets.METRICS_TOKEN }}
           user: ershubhamkrsahu
