@@ -1,0 +1,26 @@
+name: Validate profile
+on:
+  pull_request:
+  push:
+    branches: [main, feat/github-profile-revamp]
+    paths-ignore: ['generated/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: profile-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+        with:
+          persist-credentials: false
+      - run: python scripts/validate_profile.py
+      - run: python -m unittest discover -s tests -v
+      - run: python -m compileall -q scripts tests
+      - run: node --check scripts/generate_pacman.mjs
+      - run: node --check scripts/public_calendar.mjs
+      - run: git diff --check
