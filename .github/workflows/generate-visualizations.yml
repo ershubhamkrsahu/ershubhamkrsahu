@@ -156,7 +156,8 @@ jobs:
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
             echo "available=false" >> "$GITHUB_OUTPUT"
-            echo '::warning::METRICS_TOKEN is absent. Metrics remains pending; other generators continue.'
+            echo '::error::METRICS_TOKEN is absent. Metrics remains pending; other generators continue.'
+            exit 1
           fi
       - name: Generate public activity patterns
         if: steps.credential.outputs.available == 'true'

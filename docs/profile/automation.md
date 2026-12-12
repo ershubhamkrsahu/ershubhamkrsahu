@@ -33,13 +33,13 @@ The unmodified 3D action bundle was rejected after a dependency audit found four
 
 Most jobs use the built-in `GITHUB_TOKEN`; no custom secret is needed. Anonymous Summary Cards requests have no token. Public repository queries explicitly select `privacy: PUBLIC`; no private repository names are stored.
 
-Optional **`METRICS_TOKEN`**: create a **classic PAT with no scopes**, expiry set, solely for public Metrics requests; save under repository Settings → Secrets and variables → Actions. Do not reuse a broad `repo` token. The inspected Metrics source explicitly rejects fine-grained PATs, so a fine-grained token is not recommended for this pinned version. Its habits plugin documents scopeless public access. The token does not publish; `output_action: none` leaves files for the separate publisher. No token is created or changed by this implementation. An absent token produces a workflow warning and a README text fallback, not invented metrics.
+Optional **`METRICS_TOKEN`**: create a **classic PAT with no scopes**, expiry set, solely for public Metrics requests; save under repository Settings → Secrets and variables → Actions. Do not reuse a broad `repo` token. The inspected Metrics source explicitly rejects fine-grained PATs, so a fine-grained token is not recommended for this pinned version. Its habits plugin documents scopeless public access. The token does not publish; `output_action: none` leaves files for the separate publisher. No token is created or changed by this implementation. An absent token fails the Metrics job explicitly and preserves the README text fallback; independent generators and publication can still proceed.
 
 Metrics builds from the pinned source (`use_prebuilt_image: false`) rather than pulling a mutable prebuilt tag. This is the slowest optional job and remains untested remotely. Its Docker build has upstream dependencies; only a scopeless credential should be supplied. Generated SVGs must pass the same security gate before display.
 
 ## First run and publishing
 
-Nothing has been pushed. Review this branch, then explicitly authorize or perform the push and merge yourself. No remote branch was created by this work. After the approved changes reach `main`:
+The owner has authorized push and merge after checks. Nothing has been pushed because remote access is blocked; see [deployment checkpoint](deployment.md). No remote branch was created by this work. After the changes pass checks and reach `main`:
 
 1. Allow GitHub Actions and repository content writes if organization policy requires it.
 2. Optionally add the scopeless `METRICS_TOKEN` above.

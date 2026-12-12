@@ -21,7 +21,7 @@ Resumed branch `feat/github-profile-revamp` at `0d6efe2`, a descendant of `1930b
 | Fresh `gh api` / curl access | Blocked by restricted network; fresh data and action-commit resolution cannot be claimed |
 | Fresh Playwright Chromium launch | Blocked: sandbox `Operation not permitted`; no new full-page screenshots produced |
 | actionlint / ShellCheck | Not installed; downloading blocked. YAML/shell checks above are narrower, not equivalent to full actionlint/expression/input validation |
-| Remote Actions | Not run; publishing is not authorized |
+| Remote Actions | Not run; publishing was subsequently authorized but network access remains blocked |
 
 The token scan is a targeted check, not a guarantee against every credential format. Third-party actions remain supply-chain dependencies even with immutable top-level pins.
 
@@ -47,7 +47,7 @@ Official documentation revisited:
 
 ## Remaining activation steps
 
-1. Review local commits, authorize or perform a normal push of `feat/github-profile-revamp`, then merge through the repository's normal process.
+1. Publishing is authorized. Restore execution access, review local/remote changes, then perform a normal push of `feat/github-profile-revamp` and merge through the repository's normal process after checks.
 2. Add repository Actions secret `METRICS_TOKEN`: expiring classic PAT with **no scopes**, public data only. Built-in `GITHUB_TOKEN` is used elsewhere. Never use a broad private-repository token.
 3. In a network-enabled checkout, run actionlint, npm audit and the documented checks; resolve immutable refs against upstream and verify the blocked professional URLs.
 4. Enable repository Actions as needed. Dispatch **Validate profile** and **Generate profile visualizations** on `main`. Publisher only writes on `main`; branch protection may require owner action.

@@ -22,7 +22,7 @@ Plain Markdown and repository-hosted SVG; no new runtime dependencies. Paired he
 Local implementation is committed; production activation remains pending. See [verification](verification.md) for actual check results and [automation](automation.md) for first-run steps.
 
 - Configure the scopeless `METRICS_TOKEN` to generate Metrics. No Metrics SVG currently exists.
-- Push/merge requires the owner's authorization. No remote changes have been made.
+- Push/merge is now authorized. Execution is blocked by network restrictions; see [deployment checkpoint](deployment.md). No remote changes have been made.
 - After publication, run both workflows and inspect GitHub's production renderer in both themes.
 - Rerun actionlint, a live dependency audit, pinned-reference resolution and blocked URL checks from a network-enabled environment. LinkedIn/LeetCode reject automated requests; inspect them interactively.
 - Fresh Chromium layout validation is blocked by sandbox process restrictions. Existing desktop/mobile evidence is retained; revised artwork has new librsvg previews.
