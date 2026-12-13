@@ -69,7 +69,7 @@ Public repository aggregates and the contribution calendar visible on GitHub. Th
 
 Language composition and repository counts are not proficiency scores. Commit-hour distributions reflect the upstream sample, not a complete working-hours record.
 
-*Lowlighter Metrics: recent public activity patterns: awaiting the first successful automated generation. [Generation details](docs/profile/automation.md).*
+<picture><source media="(prefers-color-scheme: dark)" srcset="generated/metrics/habits-dark.svg"><img src="generated/metrics/habits-light.svg" width="100%" alt="Lowlighter Metrics: recent public activity patterns"></picture>
 
 </details>
 
